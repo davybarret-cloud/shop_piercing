@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Davy Barret · Planning Tatouage & Piercing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cabin:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110f;--panel:#201b17;--panel2:#2a231d;--line:#43362b;--ink:#efe6d6;--mute:#a79880;--gold:#c9a24b;--red:#9c2f24;--teal:#3f8f8b;--blue:#4a6fa5;--green:#6b8e4e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9dfcb;--panel:#f6efe0;--panel2:#ebe0c8;--line:#c8b790;--ink:#2a1f14;--mute:#6f5f47;--gold:#8a6a1c;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#14110f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cabin',Georgia,serif;background-image:repeating-linear-gradient(90deg,transparent 0 38px,rgba(201,162,75,.04) 38px 40px)}
+h1,h2,.cin{font-family:'Cinzel',Georgia,serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:3px double var(--gold);background:var(--panel)}
+h1{margin:0;font-size:1.35rem;color:var(--gold);letter-spacing:.08em}
+.runes{color:var(--mute);letter-spacing:.4em;font-size:.8rem}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+.btn{background:var(--panel2);border:1px solid var(--gold);border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--gold);color:#14110f}
+.btn.pri{background:var(--red);border-color:#c9573f;color:#fff;font-weight:600}
+.btn.pri:hover{background:#b8392b;color:#fff}
+.btn.sm{padding:5px 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px}
+.bar .sp{flex:1}
+.tabs{display:flex}.tabs .btn{border-radius:0}.tabs .btn:first-child{border-radius:6px 0 0 6px}.tabs .btn:last-child{border-radius:0 6px 6px 0}
+.tabs .on{background:var(--gold);color:#14110f}
+.ttl{font-size:1.2rem;min-width:200px;text-align:center;text-transform:capitalize}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding:0 18px 24px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr)}
+.mh{background:var(--blue);text-align:center;padding:8px 2px;font-family:'Cinzel',serif;font-size:.8rem;color:#fff}
+.mc{min-height:92px;border:1px solid var(--line);padding:4px;cursor:pointer;overflow:hidden;position:relative}
+.mc:hover{background:var(--panel2)}.mc.out{opacity:.35}
+.mc.today{outline:2px solid var(--gold);outline-offset:-2px}
+.mc.sel{background:var(--panel2);box-shadow:inset 0 0 0 2px var(--blue)}
+.mc b{font-family:'Cinzel',serif;font-size:1rem}
+.chip{display:block;font-size:.7rem;padding:1px 4px;margin-top:2px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.wscroll{overflow:auto;max-height:72vh}
+.wgrid{display:grid;grid-template-columns:54px repeat(7,minmax(90px,1fr));min-width:700px}
+.wh{position:sticky;top:0;z-index:3;background:var(--blue);color:#fff;text-align:center;padding:8px 2px;font-size:.8rem;font-family:'Cinzel',serif}
+.wh.today{background:#1f3b6e}
+.tcol div{height:40px;font-size:.72rem;color:var(--mute);text-align:right;padding:2px 6px;border-top:1px solid var(--line)}
+.dcol{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(var(--panel) 0 39px,var(--line) 39px 40px)}
+.dcol.today{background-color:rgba(201,162,75,.06)}
+.ev{position:absolute;left:3px;right:3px;border-radius:5px;padding:3px 6px;font-size:.72rem;color:#fff;overflow:hidden;cursor:pointer;border-left:4px solid rgba(0,0,0,.35);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ev b{display:block}
+aside .card{margin-bottom:16px}
+aside h2{margin:0;padding:12px 14px;background:var(--green);color:#fff;font-size:1rem;text-transform:capitalize}
+.row{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.row:hover{background:var(--panel2)}
+.row .t{font-family:'Cinzel',serif;color:var(--gold);min-width:48px}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+.empty{padding:16px;color:var(--mute);font-style:italic}
+.stats{display:flex;justify-content:space-between;padding:10px 14px;font-size:.9rem}
+.stats strong{color:var(--gold);font-family:'Cinzel',serif}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.ov.on{display:flex}
+form{background:var(--panel);border:2px solid var(--gold);border-radius:12px;padding:18px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+form h2{margin:0 0 12px;color:var(--gold)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:.8rem;color:var(--mute);margin-bottom:8px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:3px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px 18px;border-top:3px double var(--gold);background:var(--panel);color:var(--mute);font-size:.8rem}
+#toasts{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--panel);border:2px solid var(--gold);border-left-width:8px;border-radius:8px;padding:10px 14px;max-width:300px;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>ᛞ Davy Barret</h1><div class="runes">ᚠᚢᚦᚨᚱᚲ · Planning tatouage &amp; piercing</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn pri" id="dirBtn" title="Enregistrement automatique dans le dossier du site">📁 Lier le dossier du site</button>
+    <button class="btn" id="expBtn" title="Télécharge tous les RDV dans un fichier .json">💾 Sauvegarder</button>
+    <button class="btn" id="impBtn" title="Recharge un fichier de sauvegarde">📂 Restaurer</button>
+    <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+    <button class="btn" id="siteBtn" title="Récupère les rendez-vous pris sur le site ironskinpiercing.netlify.app">🌐 Rendez-vous du site</button>
+    <button class="btn pri" id="addBtn">⚔ Nouveau rendez-vous</button>
+  </div>
+</header>
+<div class="bar">
+  <div class="tabs"><button class="btn" data-v="month">Mois</button><button class="btn on" data-v="week">Semaine</button></div>
+  <button class="btn sm" id="prev">‹</button><div class="ttl cin" id="ttl"></div><button class="btn sm" id="next">›</button>
+  <button class="btn sm" id="today">Aujourd’hui</button>
+</div>
+<main>
+  <section class="card" id="view"></section>
+  <aside>
+    <div class="card"><h2 id="dayTitle"></h2><div id="dayList"></div><div class="stats"><span>Total du jour</span><strong id="dayTot"></strong></div></div>
+    <div class="card"><h2>📄 Feuilles PDF</h2><div id="pdfList"></div></div>
+    <div class="card"><div class="stats"><span id="perLbl"></span><strong id="perTot"></strong></div><div class="stats"><span>Rendez-vous</span><strong id="perCnt"></strong></div></div>
+  </aside>
+</main>
+
+<div class="ov" id="ov">
+<form id="f" onsubmit="return false">
+  <h2 id="fTitle">Nouveau rendez-vous</h2>
+  <div class="g2"><label>Prénom<input id="fp" required></label><label>Nom<input id="fn" required></label></div>
+  <label>Type d’acte<select id="ft"><option>Tatouage</option><option>Piercing</option><option>Retouche</option><option>Consultation</option><option>Autre</option></select></label>
+  <label>📞 Téléphone<input type="tel" id="ftel" inputmode="tel" autocomplete="off" placeholder="06 12 34 56 78"></label>
+  <div class="g2"><label>Date<input type="date" id="fd" required></label><label>Heure<input type="time" id="fh" step="900" required></label></div>
+  <div class="g2"><label>Durée (min)<input type="number" id="fu" min="15" step="15" value="60"></label><label>Prix (€)<input type="number" id="fx" min="0" step="1" value="0"></label></div>
+  <label>Notes (zone, motif, téléphone…)<textarea id="fo" rows="2"></textarea></label>
+  <div class="acts"><button class="btn" type="button" id="del" style="margin-right:auto;border-color:var(--red)">Supprimer</button><button class="btn" type="button" id="cancel">Annuler</button><button class="btn pri" type="button" id="save">Enregistrer</button></div>
+</form>
+</div>
+<footer><span id="disk"></span><span id="site"></span><span id="last"></span><a href="https://drive.google.com/drive/folders/1dXd3e1oyGHNyf_5u33JeZkDUN8hBnI9V" target="_blank" rel="noopener" style="color:var(--gold)">📂 Dossier des sauvegardes (Drive)</a><span>© Davy Barret · Tous droits réservés</span></footer>
+<div id="toasts"></div>
+
+<script>
+const KEY='skald-rdv-v1';
+let ev=[];
+try{ev=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(ev))}catch(e){}saveDisk()};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const T={Tatouage:'#9c2f24',Piercing:'#3f8f8b',Retouche:'#a8741a',Consultation:'#5b4a8a',Autre:'#6b6b6b'};
+const DN=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const eur=n=>(Number(n)||0).toLocaleString('fr-FR')+' €';
+let view='week',cur=new Date(),sel=new Date();cur.setHours(0,0,0,0);sel.setHours(0,0,0,0);
+const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const tmin=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const byDay=k=>ev.filter(e=>e.date===k).sort((a,b)=>a.time.localeCompare(b.time));
+const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label=e=>esc((String(e.id).startsWith('site-')?'🌐 ':'')+e.prenom+' '+e.nom);
+
+function render(){
+  document.querySelectorAll('.tabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  const todayK=iso(new Date());
+  if(view==='month'){
+    $('ttl').textContent=cur.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    const first=new Date(cur.getFullYear(),cur.getMonth(),1),st=mon(first);
+    let h='<div class="mgrid">'+DN.map(d=>'<div class="mh">'+d+'</div>').join('');
+    for(let i=0;i<42;i++){
+      const d=add(st,i),k=iso(d),es=byDay(k);
+      h+='<div class="mc'+(d.getMonth()!==cur.getMonth()?' out':'')+(k===todayK?' today':'')+(k===iso(sel)?' sel':'')+'" data-d="'+k+'"><b>'+pad(d.getDate())+'</b>'
+        +es.slice(0,3).map(e=>'<span class="chip" style="background:'+T[e.type]+'">'+e.time+' '+label(e)+'</span>').join('')
+        +(es.length>3?'<span class="chip" style="background:#555">+'+(es.length-3)+' autres</span>':'')+'</div>';
+    }
+    $('view').innerHTML=h+'</div>';
+    document.querySelectorAll('.mc').forEach(c=>{c.onclick=()=>{sel=new Date(c.dataset.d+'T00:00');render()};c.ondblclick=()=>openForm(null,c.dataset.d)});
+  }else{
+    const m=mon(cur),e7=add(m,6);
+    $('ttl').textContent='Semaine n°'+isoWeek(m)+' · '+m.getDate()+'/'+(m.getMonth()+1)+' – '+e7.getDate()+'/'+(e7.getMonth()+1);
+    let h='<div class="wscroll"><div class="wgrid"><div class="wh"></div>';
+    for(let i=0;i<7;i++){const d=add(m,i);h+='<div class="wh'+(iso(d)===todayK?' today':'')+'">'+DN[i].toLowerCase()+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1)+'</div>'}
+    let H0=600,H1=1200;
+    for(let i=0;i<7;i++)byDay(iso(add(m,i))).forEach(e=>{const s=tmin(e.time);H0=Math.min(H0,Math.floor(s/30)*30);H1=Math.max(H1,Math.ceil((s+e.dur)/30)*30)});
+    h+='<div class="tcol">';
+    for(let t=H0;t<H1;t+=30)h+='<div>'+hm(t)+'</div>';
+    h+='</div>';
+    for(let i=0;i<7;i++){
+      const d=add(m,i),k=iso(d);
+      h+='<div class="dcol'+(k===todayK?' today':'')+'" data-d="'+k+'" style="height:'+((H1-H0)/30*40)+'px">'
+        +byDay(k).map(e=>{const s=tmin(e.time),top=(s-H0)/30*40,ht=Math.max(24,e.dur/30*40-2);
+          return '<div class="ev" data-id="'+e.id+'" style="top:'+top+'px;height:'+ht+'px;background:'+T[e.type]+'"><b>'+e.time+' '+label(e)+'</b>'+esc(e.type)+(e.prix?' · '+eur(e.prix):'')+'</div>'}).join('')+'</div>';
+    }
+    $('view').innerHTML=h+'</div></div>';
+    document.querySelectorAll('.dcol').forEach(c=>c.onclick=x=>{
+      if(x.target.closest('.ev'))return;
+      const y=x.clientY-c.getBoundingClientRect().top;
+      sel=new Date(c.dataset.d+'T00:00');
+      openForm(null,c.dataset.d,hm(H0+Math.floor(y/40)*30));
+    });
+    document.querySelectorAll('.ev').forEach(c=>c.onclick=()=>{const e=ev.find(z=>z.id===c.dataset.id);sel=new Date(e.date+'T00:00');openForm(e)});
+  }
+  side();
+}
+/* ===== LIENS PDF : remplace nom et url (chemin du fichier dans ton dossier) ===== */
+const PDFS=[
+  {nom:'Dossier des feuilles de soins et consentement (Google Drive)',url:'https://drive.google.com/drive/folders/1zsWonRfkqyYd8kixl5oi-PveDOmH3SXL'}
+  /* Plus tard : ajoute ici un lien par feuille, ex. {nom:'Nez',url:'https://drive.google.com/file/d/.../view'}, */
+];
+$('pdfList').innerHTML=PDFS.map(p=>'<a class="row" style="text-decoration:none;color:inherit" href="'+esc(p.url)+'" target="_blank" rel="noopener"><span class="t">📄</span><div><b>'+esc(p.nom)+'</b></div></a>').join('');
+function side(){
+  const k=iso(sel),es=byDay(k);
+  $('dayTitle').textContent=sel.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('dayList').innerHTML=es.length?es.map(e=>'<div class="row" data-id="'+e.id+'"><span class="dot" style="background:'+T[e.type]+'"></span><span class="t">'+e.time+'</span><div><b>'+label(e)+'</b><br><small>'+esc(e.type)+' · '+e.dur+' min · '+eur(e.prix)+'</small>'+(e.tel?'<br><small>📞 <a href="tel:'+esc(e.tel.replace(/[^\d+]/g,''))+'" style="color:var(--gold)" onclick="event.stopPropagation()">'+esc(e.tel)+'</a></small>':'')+'</div></div>').join(''):'<div class="empty">Aucun rendez-vous ce jour-là. Le skald se repose…</div>';
+  document.querySelectorAll('.row').forEach(r=>r.onclick=()=>openForm(ev.find(z=>z.id===r.dataset.id)));
+  $('dayTot').textContent=eur(es.reduce((a,e)=>a+(+e.prix||0),0));
+  let a,b;
+  if(view==='month'){a=iso(new Date(cur.getFullYear(),cur.getMonth(),1));b=iso(new Date(cur.getFullYear(),cur.getMonth()+1,0));$('perLbl').textContent='Chiffre du mois'}
+  else{a=iso(mon(cur));b=iso(add(mon(cur),6));$('perLbl').textContent='Chiffre de la semaine'}
+  const p=ev.filter(e=>e.date>=a&&e.date<=b);
+  $('perTot').textContent=eur(p.reduce((s,e)=>s+(+e.prix||0),0));$('perCnt').textContent=p.length;
+}
+let editId=null;
+function openForm(e,date,time){
+  editId=e?e.id:null;
+  $('fTitle').textContent=e?'Modifier le rendez-vous':'Nouveau rendez-vous';
+  $('fp').value=e?e.prenom:'';$('fn').value=e?e.nom:'';$('ft').value=e?e.type:'Tatouage';
+  $('fd').value=e?e.date:(date||iso(sel));$('fh').value=e?e.time:(time||'10:00');
+  $('ftel').value=e?(e.tel||''):'';$('fu').value=e?e.dur:60;$('fx').value=e?e.prix:0;$('fo').value=e?(e.notes||''):'';
+  $('del').style.display=e?'':'none';$('ov').classList.add('on');$('fp').focus();
+}
+const close=()=>$('ov').classList.remove('on');
+$('cancel').onclick=close;
+$('ov').onclick=x=>{if(x.target===$('ov'))close()};
+$('save').onclick=()=>{
+  if(!$('fp').value.trim()||!$('fn').value.trim()||!$('fd').value||!$('fh').value){toast('Prénom, nom, date et heure sont requis.');return}
+  const o={id:editId||String(Date.now()),prenom:$('fp').value.trim(),nom:$('fn').value.trim(),type:$('ft').value,tel:$('ftel').value.trim(),date:$('fd').value,time:$('fh').value,dur:+$('fu').value||60,prix:+$('fx').value||0,notes:$('fo').value.trim()};
+  if(editId){ev=ev.map(z=>z.id===editId?o:z)}else ev.push(o);
+  persist();sel=new Date(o.date+'T00:00');cur=new Date(sel);close();render();
+};
+$('del').onclick=()=>{if(confirm('Supprimer ce rendez-vous ?')){if(String(editId).startsWith('site-'))ignoreSite(editId);ev=ev.filter(z=>z.id!==editId);persist();close();render()}};
+$('addBtn').onclick=()=>openForm(null);
+$('prev').onclick=()=>{if(view==='month')cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);else cur=add(cur,-7);render()};
+$('next').onclick=()=>{if(view==='month')cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);else cur=add(cur,7);render()};
+$('today').onclick=()=>{cur=new Date();cur.setHours(0,0,0,0);sel=new Date(cur);render()};
+document.querySelectorAll('.tabs .btn').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),9000)}
+function stamp(){let t='';try{t=localStorage.getItem(KEY+'-last')||''}catch(e){}$('last').textContent=t?'Dernière sauvegarde : '+t:'Pas encore de sauvegarde fichier'}
+function dl(){
+  const b=new Blob([JSON.stringify({app:'davy-barret-planning',version:1,rdv:ev},null,1)],{type:'application/json'});
+  const nom='rdv-davy-barret-'+iso(new Date())+'.json';
+  try{
+    const f=new File([b],nom,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:nom}).then(()=>{
+        try{localStorage.setItem(KEY+'-last',new Date().toLocaleString('fr-FR'))}catch(e){}
+        stamp();toast('Sauvegarde envoyée.');
+      }).catch(err=>{if(err&&err.name!=='AbortError')dlFile(b,nom)});
+      return;
+    }
+  }catch(e){}
+  dlFile(b,nom);
+}
+function dlFile(b,nom){
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  try{localStorage.setItem(KEY+'-last',new Date().toLocaleString('fr-FR'))}catch(e){}
+  stamp();toast('Sauvegarde téléchargée : range-la dans ton dossier du site.');
+}
+$('expBtn').onclick=async()=>{
+  if(dir){
+    try{
+      const sd=await dir.getDirectoryHandle('sauvegardes',{create:true});
+      const fh=await sd.getFileHandle('rdv-davy-barret-'+iso(new Date())+'.json',{create:true});
+      const w=await fh.createWritable();await w.write(JSON.stringify({app:'davy-barret-planning',version:1,rdv:ev},null,1));await w.close();
+      try{localStorage.setItem(KEY+'-last',new Date().toLocaleString('fr-FR'))}catch(e){}
+      stamp();toast('Copie enregistrée dans le dossier « sauvegardes » de ton site.');return;
+    }catch(e){}
+  }
+  dl();
+};
+$('impBtn').onclick=()=>$('impFile').click();
+$('impFile').onchange=async x=>{
+  const f=x.target.files[0];if(!f)return;
+  try{
+    const txt=(await f.text()).replace(/^\uFEFF/,'').trim();
+    let d;try{d=JSON.parse(txt)}catch(pe){throw new Error('ce n’est pas du JSON valide ('+pe.message+')')}
+    let l=Array.isArray(d)?d:(d&&(d.rdv||d.rendezvous||d.events||d.data));
+    if(!Array.isArray(l)&&d&&typeof d==='object'){l=Object.values(d).find(Array.isArray)}
+    if(!Array.isArray(l))throw new Error('aucune liste de rendez-vous trouvée dans le fichier');
+    const n=norm(l.map(e=>e&&{...e,date:e.date||e.jour,time:e.time||e.heure}));
+    if(!n.length)throw new Error('0 rendez-vous exploitable (date et heure manquantes)');
+    if(ev.length&&!confirm(n.length+' rendez-vous trouvés. Remplacer le planning actuel ('+ev.length+') ?'))return;
+    ev=n;
+    persist();render();toast(n.length+' rendez-vous restaurés.');
+  }catch(err){toast('Fichier invalide : '+(err&&err.message?err.message:'lecture impossible'))}
+  x.target.value='';
+};
+let dir=null,pend=null,tmr=null;
+const norm=l=>l.filter(e=>e&&e.date&&e.time).map(e=>({id:String(e.id||Math.random()),prenom:e.prenom||'',nom:e.nom||'',type:T[e.type]?e.type:'Autre',tel:e.tel||'',date:e.date,time:e.time,dur:+e.dur||60,prix:+e.prix||0,notes:e.notes||''}));
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('davy-planning-fs',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idbGet=async k=>{const d=await idb();return new Promise(res=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})};
+const idbSet=async(k,v)=>{const d=await idb();return new Promise(res=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>res()})};
+const diskMsg=m=>{$('disk').textContent=m};
+function btn(){$('expBtn').textContent=dir?'💾 Copie de sécurité':'💾 Sauvegarder';$('dirBtn').textContent=dir?'📁 Dossier lié ✓':pend?'📁 Reconnecter le dossier':'📁 Lier le dossier du site'}
+function saveDisk(){
+  if(!dir)return;clearTimeout(tmr);
+  tmr=setTimeout(async()=>{
+    try{
+      const fh=await dir.getFileHandle('rdv.json',{create:true});const w=await fh.createWritable();
+      await w.write(JSON.stringify({app:'davy-barret-planning',version:1,rdv:ev},null,1));await w.close();
+      diskMsg('✓ Enregistré automatiquement dans rdv.json ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')');
+    }catch(e){pend=dir;dir=null;btn();diskMsg('⚠ Écriture impossible : clique sur « Reconnecter le dossier »')}
+  },300);
+}
+async function readDisk(){try{const fh=await dir.getFileHandle('rdv.json');const d=JSON.parse(await(await fh.getFile()).text());return Array.isArray(d)?d:d.rdv}catch(e){return null}}
+async function connect(){
+  try{
+    if(pend){
+      if(await pend.requestPermission({mode:'readwrite'})==='granted'){dir=pend;pend=null}
+      else pend=null;
+    }
+    if(!dir){dir=await showDirectoryPicker({mode:'readwrite',id:'davy-planning'});await idbSet('dir',dir)}
+  }catch(e){btn();return}
+  const l=await readDisk();
+  if(l&&l.length&&(!ev.length||confirm(l.length+' rendez-vous trouvés dans rdv.json.\nOK = les charger.\nAnnuler = écraser le fichier par le planning affiché.')))ev=norm(l);
+  persist();render();btn();
+}
+$('dirBtn').onclick=connect;
+async function initDisk(){
+  if(!window.showDirectoryPicker){$('dirBtn').style.display='none';diskMsg('Enregistrement auto : ouvre le site avec Chrome ou Edge (sinon, utilise 💾 Sauvegarder).');return}
+  diskMsg('Aucun dossier lié : clique sur « Lier le dossier du site ».');
+  try{
+    const h=await idbGet('dir');
+    if(h){
+      if(await h.queryPermission({mode:'readwrite'})==='granted'){dir=h;const l=await readDisk();if(l){ev=norm(l);render()}diskMsg('✓ Dossier lié, enregistrement automatique actif');}
+      else{pend=h;diskMsg('Dossier mémorisé : clique sur « Reconnecter le dossier » (1 clic).')}
+    }
+  }catch(e){}
+  btn();
+}
+
+/* ===== RENDEZ-VOUS PRIS SUR LE SITE (ironskinpiercing.netlify.app) ===== */
+const SITE_API='https://ironskinpiercing.netlify.app/api';
+const PWK='ironskin-site-pw',IGK='ironskin-site-ignored';
+let sitePw='';try{sitePw=localStorage.getItem(PWK)||''}catch(e){}
+const ignored=()=>{try{return new Set(JSON.parse(localStorage.getItem(IGK)||'[]'))}catch(e){return new Set()}};
+function ignoreSite(id){try{const s=ignored();s.add(id);localStorage.setItem(IGK,JSON.stringify([...s]))}catch(e){}}
+const siteMsg=m=>{$('site').textContent=m};
+const hhmmNow=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+function splitName(n){n=String(n||'').trim().replace(/\s+/g,' ');const i=n.indexOf(' ');return i<0?{prenom:n,nom:''}:{prenom:n.slice(0,i),nom:n.slice(i+1)}}
+function priceOf(prices,name){const p=(prices||[]).find(x=>x&&x.name===name);const m=p&&String(p.price).replace(',','.').match(/\d+(\.\d+)?/);return m?+m[0]:0}
+let importing=false;
+async function importSite(manual){
+  if(importing)return;
+  if(!sitePw){
+    if(!manual)return;
+    sitePw=(prompt('Mot de passe du site (celui de la page /gestion) :')||'').trim();
+    if(!sitePw)return;
+  }
+  importing=true;
+  try{
+    const [r,pr]=await Promise.all([
+      fetch(SITE_API+'/rdv',{headers:{'x-admin-password':sitePw},cache:'no-store'}),
+      fetch(SITE_API+'/prices',{cache:'no-store'}).catch(()=>null)
+    ]);
+    if(r.status===401){sitePw='';try{localStorage.removeItem(PWK)}catch(e){}throw new Error('mot de passe refusé')}
+    if(!r.ok)throw new Error('site indisponible ('+r.status+')');
+    try{localStorage.setItem(PWK,sitePw)}catch(e){}
+    const j=await r.json(),prices=pr&&pr.ok?await pr.json():[];
+    const today=iso(new Date()),skip=ignored(),have=new Set(ev.map(e=>String(e.id)));
+    const online=(j.items||[]).filter(x=>x&&!x.blocked&&x.date&&x.time).map(x=>({...x,id:'site-'+x.key}));
+    const onlineIds=new Set(online.map(x=>x.id));
+    let added=0,removed=0;
+    for(const x of online){
+      if(have.has(x.id)||skip.has(x.id))continue;
+      const nm=splitName(x.name),conseil=/^(Question|Autre)/i.test(x.service||'');
+      ev.push({id:x.id,prenom:nm.prenom,nom:nm.nom,type:conseil?'Consultation':'Piercing',tel:x.phone||'',date:x.date,time:x.time,dur:30,prix:priceOf(prices,x.service),
+        notes:'🌐 Réservé en ligne – '+(x.service||'')+(x.comment?'\n'+x.comment:'')+(x.email?'\n✉️ '+x.email:'')});
+      added++;
+    }
+    /* annulé sur le site : on le retire du planning (seulement les rendez-vous à venir) */
+    const before=ev.length;
+    ev=ev.filter(e=>!(String(e.id).startsWith('site-')&&e.date>=today&&!onlineIds.has(e.id)));
+    removed=before-ev.length;
+    if(added||removed){persist();render()}
+    siteMsg('🌐 Site vérifié à '+hhmmNow());
+    if(added)toast('🌐 '+added+' nouveau'+(added>1?'x':'')+' rendez-vous pris sur le site.');
+    if(removed)toast('🌐 '+removed+' rendez-vous annulé'+(removed>1?'s':'')+' sur le site, retiré'+(removed>1?'s':'')+' du planning.');
+    if(manual&&!added&&!removed)toast('🌐 Rien de nouveau sur le site.');
+  }catch(err){
+    siteMsg('🌐 Site non joint à '+hhmmNow());
+    if(manual)toast('Site : '+(err&&err.message?err.message:'connexion impossible'));
+  }finally{importing=false}
+}
+$('siteBtn').onclick=()=>importSite(true);
+setInterval(()=>{if(!document.hidden)importSite(false)},120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)importSite(false)});
+stamp();render();initDisk().then(()=>importSite(false));
+</script>
+</body>
+</html>

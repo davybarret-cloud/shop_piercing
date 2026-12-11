@@ -1,0 +1,3 @@
+# Site statique : pas de build, le dossier racine est publié tel quel.
+[build]
+  publish = "."
